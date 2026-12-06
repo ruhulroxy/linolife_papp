@@ -52,7 +52,7 @@ class LinoLifeViewController: CAPBridgeViewController {
         let startup = LinoLifeStartupPlugin()
         startup.owner = self
         bridge?.registerPluginInstance(startup)
-        for name in ["native-push", "native-startup"] {
+        for name in ["native-push", "native-startup", "native-payment-return"] {
             guard let url = Bundle.main.url(forResource: "public/" + name, withExtension: "js"),
                   let source = try? String(contentsOf: url, encoding: .utf8) else {
                 assertionFailure("Bundled " + name + ".js is missing. Run npx cap sync ios.")
